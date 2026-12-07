@@ -11,6 +11,7 @@
 | `handoff-history.jsonl` | 每次交接一行统计（评分、建议、成本口径，**不含对话原文**） | 512 KB 轮转为 `.1.jsonl`，共两份 |
 | `guard-trips.jsonl` | 守卫命中的种类、理由、`detail`，以及**当时的思考原文尾部** | 同上 |
 | `prices.json` | 可选价格覆盖表（没有就用内置价） | 手工维护，无轮转 |
+| `transcripts/*.md` | **仅当 `DSH_ATTENTION_HEALTH_TRANSCRIPT=1`**：交接时导出的会话原文（真人输入和回复全文，工具结果截断，不含思考过程） | 每个会话一份，无轮转；可用 `DSH_ATTENTION_HEALTH_TRANSCRIPT_DIR` 改到别处 |
 
 `DSH_HOME` 环境变量可整体改道；删掉 `$DSH_HOME/attention-health/` 目录即完成清理
 （没有索引、没有外部副本，插件下次用到会重建）。
