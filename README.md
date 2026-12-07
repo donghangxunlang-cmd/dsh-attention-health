@@ -172,6 +172,18 @@ node handoff.mjs --calibration
 | 7. 遇到的错误 | 工具失败 + 轮次异常结束 | `tool/result.isError` + `turn/end.reason` |
 | 8. 工作量统计 | 轮次、步骤、工具分布、token | 全量事件 |
 
+### 可选：原文留底（默认关闭）
+
+交接文档是规则折叠出来的摘要，难免丢细节（用户原话里的具体要求、试过不行的办法）。
+设 `DSH_ATTENTION_HEALTH_TRANSCRIPT=1` 后，每次生成交接时会把整段会话另存为一份可读的
+Markdown 原文，并在交接内容标题下加一段回查指引，新会话遇到摘要里没写清的地方可以 grep 原文：
+
+- 位置：`$DSH_HOME/attention-health/transcripts/dsh-<开始时间>-<会话 id 前 8 位>.md`，
+  可用 `DSH_ATTENTION_HEALTH_TRANSCRIPT_DIR` 改目录；同一会话多次交接覆盖同一个文件。
+- 内容：真人输入和回复全文（跳过系统注入的 `user/message`）；工具参数截到 400 字、结果截到 800 字，
+  名字像子代理 / 派活的工具（`claude|agent|task|delegate`）的任务单和结果保留到 12000 字；**不含思考过程**。
+- 不额外调用模型；导出失败只在控制台报错，交接照常生成。不开启时交接内容与原来逐字相同。
+
 ---
 
 ## 会话内一键交接（UI 按钮，2026-09-15 新增）
